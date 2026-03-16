@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>BookEase - Salon & Service Booking Platform</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f8f9fc;
+            color: #1e293b;
+        }
+
+        /* App Container */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #667eea;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #667eea;
+            color: #667eea;
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+        }
+
+        /* Customer View */
+        .customer-view, .business-view, .admin-view {
+            display: none;
+        }
+
+        .customer-view.active, .business-view.active, .admin-view.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 50px;
+            padding: 0.5rem;
+            display: flex;
+            max-width: 600px;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            outline: none;
+            border-radius: 50px;
+        }
+
+        .search-box button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Categories */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .category-card i {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card span {
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        /* Business Cards */
+        .businesses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .business-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .business-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .business-image {
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            position: relative;
+        }
+
+        .business-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .business-info {
+            padding: 1.5rem;
+        }
+
+        .business-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .business-category {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .business-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        .rating-count {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .business-location {
+            color: #6b7280;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* Booking Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            border-color: #667eea;
+            background: #f8fafc;
+        }
+
+        .service-item.selected {
+            border-color: #667eea;
+            background: #eef2ff;
+        }
+
+        .service-info h3 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .service-info p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .service-price {
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .staff-card {
+            text-align: center;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .staff-card.selected {
+            border-color: #667eea;
+            background: #eef2ff;
+        }
+
+        .staff-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .time-slot {
+            padding: 0.5rem;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .time-slot.available:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .time-slot.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .time-slot.booked {
+            background: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* Business Dashboard */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .stat-info h3 {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-info p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .calendar-view {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+
+        .calendar-day.has-appointments {
+            background: #eef2ff;
+            border-color: #667eea;
+        }
+
+        .appointment-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .appointment-time {
+            font-weight: 600;
+            color: #667eea;
+            min-width: 80px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero {
+                padding: 2rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+                border-radius: 12px;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+
+            .businesses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="logo">BookEase</div>
+            <div class="nav-links">
+                <a href="#" class="active" onclick="switchView('customer')">Find Services</a>
+                <a href="#" onclick="switchView('business')">Business Dashboard</a>
+                <a href="#" onclick="switchView('admin')">Admin Panel</a>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" onclick="showLoginModal()">Log In</button>
+                <button class="btn btn-primary" onclick="showSignupModal()">Sign Up</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Customer View -->
+            <div class="customer-view active" id="customerView">
+                <!-- Hero Section -->
+                <section class="hero">
+                    <h1>Find and book top salons near you</h1>
+                    <p>Discover amazing services and book appointments instantly</p>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search for services, salons, or treatments...">
+                        <button><i class="fas fa-search"></i> Search</button>
+                    </div>
+                </section>
+
+                <!-- Categories -->
+                <h2 class="section-title">Popular Categories</h2>
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <i class="fas fa-cut"></i>
+                        <span>Hair Salon</span>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <span>Nail Salon</span>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-spa"></i>
+                        <span>Spa</span>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-massage"></i>
+                        <span>Massage</span>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-face-smile"></i>
+                        <span>Facial</span>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-eye"></i>
+                        <span>Lashes</span>
+                    </div>
+                </div>
+
+                <!-- Featured Businesses -->
+                <h2 class="section-title">Popular Near You</h2>
+                <div class="businesses-grid" id="businessesGrid">
+                    <!-- Business cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Business Dashboard View -->
+            <div class="business-view" id="businessView">
+                <div class="dashboard-header">
+                    <h1>Business Dashboard</h1>
+                    <button class="btn btn-primary" onclick="showAddServiceModal()">
+                        <i class="fas fa-plus"></i> Add Service
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="stat-info">
+                            <h3>Today's Bookings</h3>
+                            <p id="todayBookings">12</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-info">
+                            <h3>Today's Revenue</h3>
+                            <p id="todayRevenue">$845</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Customers</h3>
+                            <p id="totalCustomers">342</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="stat-info">
+                            <h3>Growth</h3>
+                            <p id="growth">+23%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+
+                <!-- Calendar View -->
+                <div class="calendar-view">
+                    <div class="calendar-header">
+                        <h2>Today's Schedule</h2>
+                        <div>
+                            <button class="btn btn-outline"><i class="fas fa-chevron-left"></i></button>
+                            <button class="btn btn-outline"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div id="appointmentsList">
+                        <!-- Appointments will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Panel View -->
+            <div class="admin-view" id="adminView">
+                <h1>Admin Panel</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-store"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Businesses</h3>
+                            <p>45</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Users</h3>
+                            <p>1,234</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-calendar"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Bookings</h3>
+                            <p>5,678</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-info">
+                            <h3>Revenue</h3>
+                            <p>$89,432</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="adminChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Modal -->
+        <div class="modal" id="bookingModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Book Appointment</h2>
+                    <button class="close-btn" onclick="closeModal('bookingModal')">&times;</button>
+                </div>
+                <div id="bookingSteps">
+                    <!-- Step 1: Select Service -->
+                    <div class="booking-step" id="step1">
+                        <h3>Select Service</h3>
+                        <div id="servicesList"></div>
+                        <button class="btn btn-primary" onclick="nextStep(2)" style="width: 100%; margin-top: 1rem;">Continue</button>
+                    </div>
+
+                    <!-- Step 2: Select Staff -->
+                    <div class="booking-step" id="step2" style="display: none;">
+                        <h3>Select Staff</h3>
+                        <div class="staff-grid" id="staffList"></div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <button class="btn btn-outline" onclick="prevStep(1)" style="flex: 1;">Back</button>
+                            <button class="btn btn-primary" onclick="nextStep(3)" style="flex: 1;">Continue</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Select Time -->
+                    <div class="booking-step" id="step3" style="display: none;">
+                        <h3>Select Date & Time</h3>
+                        <input type="date" id="bookingDate" class="form-control" style="width: 100%; padding: 0.5rem; margin-bottom: 1rem; border: 1px solid #e2e8f0; border-radius: 8px;">
+                        <div class="time-slots" id="timeSlots"></div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <button class="btn btn-outline" onclick="prevStep(2)" style="flex: 1;">Back</button>
+                            <button class="btn btn-primary" onclick="confirmBooking()" style="flex: 1;">Confirm Booking</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div class="modal" id="loginModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Login</h2>
+                    <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+                </div>
+                <form onsubmit="handleLogin(event)">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
+                        <input type="email" class="form-control" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px;" required>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Password</label>
+                        <input type="password" class="form-control" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px;" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Login</button>
+                </form>
+                <div style="text-align: center; margin: 1rem 0;">
+                    <span style="color: #6b7280;">or</span>
+                </div>
+                <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.5rem;" onclick="handleSocialLogin('google')">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <button class="btn btn-outline" style="width: 100%;" onclick="handleSocialLogin('apple')">
+                    <i class="fab fa-apple"></i> Continue with Apple
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample Data
+        const businesses = [
+            {
+                id: 1,
+                name: "Glamour Salon & Spa",
+                category: "Hair Salon",
+                rating: 4.8,
+                reviews: 234,
+                location: "2.3 km away",
+                image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80",
+                services: [
+                    { id: 1, name: "Haircut & Styling", duration: 60, price: 65 },
+                    { id: 2, name: "Hair Coloring", duration: 120, price: 120 },
+                    { id: 3, name: "Blow Dry", duration: 30, price: 45 }
+                ],
+                staff: [
+                    { id: 1, name: "Emma Watson", role: "Senior Stylist", avatar: "E" },
+                    { id: 2, name: "James Smith", role: "Color Specialist", avatar: "J" },
+                    { id: 3, name: "Sophia Lee", role: "Stylist", avatar: "S" }
+                ]
+            },
+            {
+                id: 2,
+                name: "The Nail Bar",
+                category: "Nail Salon",
+                rating: 4.9,
+                reviews: 567,
+                location: "1.5 km away",
+                image: "https://images.unsplash.com/photo-1610992235683-39bd2b2025d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80",
+                services: [
+                    { id: 4, name: "Manicure", duration: 45, price: 35 },
+                    { id: 5, name: "Pedicure", duration: 60, price: 55 },
+                    { id: 6, name: "Gel Nails", duration: 75, price: 65 }
+                ],
+                staff: [
+                    { id: 4, name: "Lisa Brown", role: "Nail Artist", avatar: "L" },
+                    { id: 5, name: "Anna White", role: "Senior Nail Tech", avatar: "A" }
+                ]
+            },
+            {
+                id: 3,
+                name: "Serenity Spa",
+                category: "Spa",
+                rating: 4.7,
+                reviews: 189,
+                location: "3.8 km away",
+                image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80",
+                services: [
+                    { id: 7, name: "Swedish Massage", duration: 60, price: 90 },
+                    { id: 8, name: "Deep Tissue Massage", duration: 90, price: 130 },
+                    { id: 9, name: "Facial Treatment", duration: 60, price: 85 }
+                ],
+                staff: [
+                    { id: 6, name: "David Chen", role: "Massage Therapist", avatar: "D" },
+                    { id: 7, name: "Maria Garcia", role: "Esthetician", avatar: "M" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Urban Barbershop",
+                category: "Barbershop",
+                rating: 4.6,
+                reviews: 312,
+                location: "0.8 km away",
+                image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80",
+                services: [
+                    { id: 10, name: "Men's Haircut", duration: 30, price: 40 },
+                    { id: 11, name: "Beard Trim", duration: 20, price: 25 },
+                    { id: 12, name: "Hot Shave", duration: 45, price: 50 }
+                ],
+                staff: [
+                    { id: 8, name: "Mike Johnson", role: "Master Barber", avatar: "M" },
+                    { id: 9, name: "Chris Lee", role: "Barber", avatar: "C" }
+                ]
+            },
+            {
+                id: 5,
+                name: "Lash & Brow Studio",
+                category: "Lashes",
+                rating: 4.9,
+                reviews: 156,
+                location: "2.1 km away",
+                image: "https://images.unsplash.com/photo-1583001936569-4a9c4e4b3b3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80",
+                services: [
+                    { id: 13, name: "Classic Lashes", duration: 90, price: 120 },
+                    { id: 14, name: "Volume Lashes", duration: 120, price: 150 },
+                    { id: 15, name: "Brow Lamination", duration: 60, price: 75 }
+                ],
+                staff: [
+                    { id: 10, name: "Nina Patel", role: "Lash Artist", avatar: "N" },
+                    { id: 11, name: "Amy Wilson", role: "Brow Specialist", avatar: "A" }
+                ]
+            }
+        ];
+
+        // Current booking state
+        let currentBusiness = null;
+        let selectedService = null;
+        let selectedStaff = null;
+        let selectedTime = null;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            displayBusinesses();
+            initializeCharts();
+            generateTimeSlots();
+        });
+
+        // Display businesses
+        function displayBusinesses() {
+            const grid = document.getElementById('businessesGrid');
+            grid.innerHTML = businesses.map(business => `
+                <div class="business-card" onclick="selectBusiness(${business.id})">
+                    <div class="business-image">
+                        <img src="${business.image}" alt="${business.name}">
+                    </div>
+                    <div class="business-info">
+                        <h3 class="business-name">${business.name}</h3>
+                        <p class="business-category">${business.category}</p>
+                        <div class="business-rating">
+                            <div class="stars">
+                                ${generateStars(business.rating)}
+                            </div>
+                            <span class="rating-count">${business.rating} (${business.reviews} reviews)</span>
+                        </div>
+                        <p class="business-location">
+                            <i class="fas fa-map-marker-alt"></i> ${business.location}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            if (halfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            return stars;
+        }
+
+        // Switch views
+        function switchView(view) {
+            document.querySelectorAll('.customer-view, .business-view, .admin-view').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById(view + 'View').classList.add('active');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            if (view === 'business') {
+                updateDashboardData();
+            }
+        }
+
+        // Business selection
+        function selectBusiness(businessId) {
+            currentBusiness = businesses.find(b => b.id === businessId);
+            showBookingModal();
+        }
+
+        // Booking modal
+        function showBookingModal() {
+            document.getElementById('bookingModal').classList.add('active');
+            resetBookingSteps();
+            showStep(1);
+            displayServices();
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function resetBookingSteps() {
+            selectedService = null;
+            selectedStaff = null;
+            selectedTime = null;
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.booking-step').forEach(el => el.style.display = 'none');
+            document.getElementById(`step${step}`).style.display = 'block';
+        }
+
+        function nextStep(step) {
+            if (step === 2 && !selectedService) {
+                alert('Please select a service');
+                return;
+            }
+            if (step === 3 && !selectedStaff) {
+                alert('Please select a staff member');
+                return;
+            }
+            showStep(step);
+        }
+
+        function prevStep(step) {
+            showStep(step);
+        }
+
+        function displayServices() {
+            const servicesList = document.getElementById('servicesList');
+            servicesList.innerHTML = currentBusiness.services.map(service => `
+                <div class="service-item ${selectedService?.id === service.id ? 'selected' : ''}" onclick="selectService(${service.id})">
+                    <div class="service-info">
+                        <h3>${service.name}</h3>
+                        <p>${service.duration} minutes</p>
+                    </div>
+                    <div class="service-price">$${service.price}</div>
+                </div>
+            `).join('');
+        }
+
+        function selectService(serviceId) {
+            selectedService = currentBusiness.services.find(s => s.id === serviceId);
+            displayServices(); // Refresh to show selected state
+            displayStaff();
+        }
+
+        function displayStaff() {
+            const staffList = document.getElementById('staffList');
+            staffList.innerHTML = currentBusiness.staff.map(staff => `
+                <div class="staff-card ${selectedStaff?.id === staff.id ? 'selected' : ''}" onclick="selectStaff(${staff.id})">
+                    <div class="staff-avatar">${staff.avatar}</div>
+                    <h4>${staff.name}</h4>
+                    <p style="font-size: 0.8rem; color: #6b7280;">${staff.role}</p>
+                </div>
+            `).join('');
+        }
+
+        function selectStaff(staffId) {
+            selectedStaff = currentBusiness.staff.find(s => s.id === staffId);
+            displayStaff(); // Refresh to show selected state
+        }
+
+        function generateTimeSlots() {
+            const slots = ['9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', 
+                          '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM', 
+                          '4:00 PM', '4:30 PM', '5:00 PM'];
+            
+            const timeSlotsDiv = document.getElementById('timeSlots');
+            timeSlotsDiv.innerHTML = slots.map(time => `
+                <div class="time-slot available" onclick="selectTimeSlot('${time}')">${time}</div>
+            `).join('');
+        }
+
+        function selectTimeSlot(time) {
+            document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+            event.target.classList.add('selected');
+            selectedTime = time;
+        }
+
+        function confirmBooking() {
+            if (!selectedTime) {
+                alert('Please select a time slot');
+                return;
+            }
+
+            alert(`Booking confirmed!\n\nBusiness: ${currentBusiness.name}\nService: ${selectedService.name}\nStaff: ${selectedStaff.name}\nTime: ${document.getElementById('bookingDate').value} at ${selectedTime}\nTotal: $${selectedService.price}`);
+            closeModal('bookingModal');
+            
+            // Show success notification
+            showNotification('Booking Confirmed!', 'Your appointment has been booked successfully.');
+        }
+
+        // Show notification
+        function showNotification(title, message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+                z-index: 2000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.innerHTML = `
+                <h4 style="margin-bottom: 0.25rem;">${title}</h4>
+                <p style="opacity: 0.9;">${message}</p>
+            `;
+            document.body.appendChild(notification);
+
+            // Add animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Initialize charts
+        function initializeCharts() {
+            // Revenue Chart
+            const ctx = document.getElementById('revenueChart')?.getContext('2d');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: 'Revenue ($)',
+                            data: [850, 720, 980, 1100, 1350, 2100, 1800],
+                            borderColor: '#667eea',
+                            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Admin Chart
+            const adminCtx = document.getElementById('adminChart')?.getContext('2d');
+            if (adminCtx) {
+                new Chart(adminCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [
+                            {
+                                label: 'Bookings',
+                                data: [450, 520, 610, 580, 690, 780],
+                                backgroundColor: '#667eea'
+                            },
+                            {
+                                label: 'Revenue (x$100)',
+                                data: [380, 420, 490, 470, 550, 620],
+                                backgroundColor: '#9f7aea'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            }
+        }
+
+        // Update dashboard data
+        function updateDashboardData() {
+            document.getElementById('todayBookings').textContent = Math.floor(Math.random() * 20 + 5);
+            document.getElementById('todayRevenue').textContent = '$' + (Math.random() * 1000 + 500).toFixed(0);
+            document.getElementById('totalCustomers').textContent = Math.floor(Math.random() * 500 + 200);
+            document.getElementById('growth').textContent = '+' + (Math.random() * 30 + 10).toFixed(0) + '%';
+            
+            // Update appointments list
+            const appointmentsList = document.getElementById('appointmentsList');
+            appointmentsList.innerHTML = `
+                <div class="appointment-item">
+                    <div class="appointment-time">9:00 AM</div>
+                    <div>
+                        <strong>Haircut & Style</strong>
+                        <p style="color: #6b7280; font-size: 0.9rem;">Sarah Johnson with Emma</p>
+                    </div>
+                </div>
+                <div class="appointment-item">
+                    <div class="appointment-time">10:30 AM</div>
+                    <div>
+                        <strong>Manicure</strong>
+                        <p style="color: #6b7280; font-size: 0.9rem;">Michael Chen with Lisa</p>
+                    </div>
+                </div>
+                <div class="appointment-item">
+                    <div class="appointment-time">11:45 AM</div>
+                    <div>
+                        <strong>Deep Tissue Massage</strong>
+                        <p style="color: #6b7280; font-size: 0.9rem;">Emily Brown with David</p>
+                    </div>
+                </div>
+                <div class="appointment-item">
+                    <div class="appointment-time">2:00 PM</div>
+                    <div>
+                        <strong>Facial Treatment</strong>
+                        <p style="color: #6b7280; font-size: 0.9rem;">Jessica Lee with Maria</p>
+                    </div>
+                </div>
+                <div class="appointment-item">
+                    <div class="appointment-time">3:30 PM</div>
+                    <div>
+                        <strong>Hair Coloring</strong>
+                        <p style="color: #6b7280; font-size: 0.9rem;">David Wilson with James</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Auth modals
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function showSignupModal() {
+            alert('Sign up functionality - Would open registration form');
+        }
+
+        function showAddServiceModal() {
+            alert('Add Service - Would open service creation form');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            alert('Login successful!');
+            closeModal('loginModal');
+        }
+
+        function handleSocialLogin(provider) {
+            alert(`Login with ${provider} - Would redirect to OAuth`);
+            closeModal('loginModal');
+        }
+
+        // Search functionality
+        document.querySelector('.search-box button')?.addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-box input').value;
+            if (searchTerm) {
+                alert(`Searching for: ${searchTerm}`);
+            }
+        });
+
+        // Category click
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const category = this.querySelector('span').textContent;
+                alert(`Showing all ${category} services`);
+            });
+        });
+    </script>
+</body>
+</html>
