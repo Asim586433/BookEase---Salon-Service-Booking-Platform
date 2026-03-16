@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>BookEase - Salon & Service Booking Platform</title>
+    <title>BookEase - Premium Salon & Service Booking Platform</title>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -30,6 +30,7 @@
             background: white;
             box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
             min-height: 100vh;
+            position: relative;
         }
 
         /* Navigation */
@@ -51,6 +52,7 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            cursor: pointer;
         }
 
         .nav-links {
@@ -64,6 +66,7 @@
             color: #4a5568;
             font-weight: 500;
             transition: color 0.3s;
+            cursor: pointer;
         }
 
         .nav-links a:hover, .nav-links a.active {
@@ -107,17 +110,35 @@
             box-shadow: 0 10px 20px -10px rgba(102, 126, 234, 0.5);
         }
 
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
         /* Main Content */
         .main-content {
             padding: 2rem;
         }
 
-        /* Customer View */
-        .customer-view, .business-view, .admin-view {
+        /* View Management */
+        .customer-view, .business-view, .admin-view, .profile-view, .bookings-view, .service-detail-view {
             display: none;
         }
 
-        .customer-view.active, .business-view.active, .admin-view.active {
+        .customer-view.active, .business-view.active, .admin-view.active, .profile-view.active, .bookings-view.active, .service-detail-view.active {
             display: block;
         }
 
@@ -128,17 +149,32 @@
             padding: 3rem;
             color: white;
             margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover;
+            opacity: 0.1;
         }
 
         .hero h1 {
             font-size: 2.5rem;
             margin-bottom: 1rem;
+            position: relative;
         }
 
         .hero p {
             font-size: 1.1rem;
             opacity: 0.9;
             margin-bottom: 2rem;
+            position: relative;
         }
 
         .search-box {
@@ -147,6 +183,7 @@
             padding: 0.5rem;
             display: flex;
             max-width: 600px;
+            position: relative;
         }
 
         .search-box input {
@@ -166,6 +203,11 @@
             border-radius: 50px;
             cursor: pointer;
             font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #5a67d8;
         }
 
         /* Categories */
@@ -213,35 +255,40 @@
         /* Business Cards */
         .businesses-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
             margin-bottom: 3rem;
         }
 
         .business-card {
             background: white;
-            border-radius: 16px;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
             transition: all 0.3s;
             cursor: pointer;
         }
 
         .business-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px -10px rgba(102, 126, 234, 0.3);
         }
 
         .business-image {
-            height: 200px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
+            height: 220px;
             position: relative;
+            overflow: hidden;
         }
 
         .business-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .business-card:hover .business-image img {
+            transform: scale(1.1);
         }
 
         .business-info {
@@ -249,7 +296,7 @@
         }
 
         .business-name {
-            font-size: 1.25rem;
+            font-size: 1.35rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
         }
@@ -257,8 +304,10 @@
         .business-category {
             color: #667eea;
             font-size: 0.9rem;
-            font-weight: 500;
+            font-weight: 600;
             margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .business-rating {
@@ -285,7 +334,7 @@
             gap: 0.25rem;
         }
 
-        /* Booking Modal */
+        /* Modal */
         .modal {
             display: none;
             position: fixed;
@@ -297,6 +346,7 @@
             z-index: 1000;
             justify-content: center;
             align-items: center;
+            backdrop-filter: blur(5px);
         }
 
         .modal.active {
@@ -307,10 +357,23 @@
             background: white;
             border-radius: 24px;
             width: 90%;
-            max-width: 600px;
+            max-width: 700px;
             max-height: 90vh;
             overflow-y: auto;
             padding: 2rem;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
 
         .modal-header {
@@ -318,6 +381,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .modal-header h2 {
@@ -331,8 +396,40 @@
             font-size: 1.5rem;
             cursor: pointer;
             color: #6b7280;
+            transition: color 0.3s;
         }
 
+        .close-btn:hover {
+            color: #ef4444;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Service Items */
         .service-item {
             display: flex;
             justify-content: space-between;
@@ -343,16 +440,19 @@
             margin-bottom: 1rem;
             cursor: pointer;
             transition: all 0.3s;
+            background: white;
         }
 
         .service-item:hover {
             border-color: #667eea;
             background: #f8fafc;
+            transform: translateX(5px);
         }
 
         .service-item.selected {
             border-color: #667eea;
             background: #eef2ff;
+            box-shadow: 0 5px 15px -5px rgba(102, 126, 234, 0.3);
         }
 
         .service-info h3 {
@@ -368,11 +468,13 @@
         .service-price {
             font-weight: 700;
             color: #667eea;
+            font-size: 1.25rem;
         }
 
+        /* Staff Grid */
         .staff-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 1rem;
             margin-bottom: 1.5rem;
         }
@@ -381,8 +483,16 @@
             text-align: center;
             padding: 1rem;
             border: 1px solid #e2e8f0;
-            border-radius: 12px;
+            border-radius: 16px;
             cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .staff-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px -10px rgba(102, 126, 234, 0.2);
         }
 
         .staff-card.selected {
@@ -391,38 +501,44 @@
         }
 
         .staff-avatar {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 0.75rem;
             border-radius: 50%;
-            margin: 0 auto 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
+            overflow: hidden;
+            border: 3px solid #667eea;
         }
 
+        .staff-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Time Slots */
         .time-slots {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-            gap: 0.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.75rem;
             margin-bottom: 1.5rem;
         }
 
         .time-slot {
-            padding: 0.5rem;
+            padding: 0.75rem 0.5rem;
             text-align: center;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
             cursor: pointer;
             font-size: 0.9rem;
+            transition: all 0.3s;
+            background: white;
         }
 
         .time-slot.available:hover {
             background: #667eea;
             color: white;
             border-color: #667eea;
+            transform: translateY(-2px);
         }
 
         .time-slot.selected {
@@ -438,17 +554,19 @@
             text-decoration: line-through;
         }
 
-        /* Business Dashboard */
+        /* Dashboard */
         .dashboard-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 1.5rem;
             margin-bottom: 2rem;
         }
@@ -456,23 +574,28 @@
         .stat-card {
             background: white;
             padding: 1.5rem;
-            border-radius: 16px;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -10px rgba(0,0,0,0.1);
             display: flex;
             align-items: center;
             gap: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
         }
 
         .stat-icon {
-            width: 50px;
-            height: 50px;
+            width: 60px;
+            height: 60px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 12px;
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 1.5rem;
+            font-size: 1.75rem;
         }
 
         .stat-info h3 {
@@ -482,7 +605,7 @@
         }
 
         .stat-info p {
-            font-size: 1.5rem;
+            font-size: 1.75rem;
             font-weight: 700;
             color: #1e293b;
         }
@@ -490,59 +613,201 @@
         .chart-container {
             background: white;
             padding: 1.5rem;
-            border-radius: 16px;
+            border-radius: 20px;
             margin-bottom: 2rem;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 25px -10px rgba(0,0,0,0.1);
         }
 
-        .calendar-view {
+        /* Appointments List */
+        .appointments-list {
             background: white;
-            padding: 1.5rem;
-            border-radius: 16px;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-        }
-
-        .calendar-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 0.5rem;
-        }
-
-        .calendar-day {
-            aspect-ratio: 1;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 0.5rem;
-            cursor: pointer;
-        }
-
-        .calendar-day.has-appointments {
-            background: #eef2ff;
-            border-color: #667eea;
+            border-radius: 20px;
+            overflow: hidden;
         }
 
         .appointment-item {
             display: flex;
             align-items: center;
             gap: 1rem;
-            padding: 1rem;
+            padding: 1rem 1.5rem;
             border-bottom: 1px solid #e2e8f0;
+            transition: background 0.3s;
+        }
+
+        .appointment-item:hover {
+            background: #f8fafc;
         }
 
         .appointment-time {
             font-weight: 600;
             color: #667eea;
-            min-width: 80px;
+            min-width: 100px;
         }
 
-        /* Responsive Design */
+        .appointment-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-confirmed {
+            background: #e6f7e6;
+            color: #10b981;
+        }
+
+        .status-pending {
+            background: #fff3e6;
+            color: #f59e0b;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        /* Booking Cards */
+        .booking-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px -5px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .booking-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 20px -10px rgba(102, 126, 234, 0.2);
+        }
+
+        /* Profile Page */
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            color: white;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover;
+            opacity: 0.1;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            border: 4px solid white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            position: relative;
+        }
+
+        .profile-info h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        .tab {
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-radius: 8px;
+        }
+
+        .tab:hover {
+            color: #667eea;
+            background: #f8fafc;
+        }
+
+        .tab.active {
+            color: #667eea;
+            background: #eef2ff;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
             .main-nav {
                 flex-direction: column;
@@ -572,8 +837,9 @@
                 width: 100%;
             }
 
-            .businesses-grid {
-                grid-template-columns: 1fr;
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
             }
         }
     </style>
@@ -582,15 +848,22 @@
     <div class="app-container">
         <!-- Navigation -->
         <nav class="main-nav">
-            <div class="logo">BookEase</div>
+            <div class="logo" onclick="switchView('customer')">BookEase</div>
             <div class="nav-links">
-                <a href="#" class="active" onclick="switchView('customer')">Find Services</a>
-                <a href="#" onclick="switchView('business')">Business Dashboard</a>
-                <a href="#" onclick="switchView('admin')">Admin Panel</a>
+                <a onclick="switchView('customer')" class="active">Find Services</a>
+                <a onclick="switchView('bookings')">My Bookings</a>
+                <a onclick="switchView('business')">Business Dashboard</a>
+                <a onclick="switchView('admin')">Admin Panel</a>
+                <a onclick="switchView('profile')">Profile</a>
             </div>
-            <div class="auth-buttons">
-                <button class="btn btn-outline" onclick="showLoginModal()">Log In</button>
-                <button class="btn btn-primary" onclick="showSignupModal()">Sign Up</button>
+            <div class="auth-buttons" id="authButtons">
+                <button class="btn btn-outline" onclick="showModal('loginModal')">Log In</button>
+                <button class="btn btn-primary" onclick="showModal('signupModal')">Sign Up</button>
+            </div>
+            <div class="user-menu" id="userMenu" style="display: none; align-items: center; gap: 1rem;">
+                <span id="userName">John Doe</span>
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                <button class="btn btn-outline" onclick="logout()">Logout</button>
             </div>
         </nav>
 
@@ -600,47 +873,75 @@
             <div class="customer-view active" id="customerView">
                 <!-- Hero Section -->
                 <section class="hero">
-                    <h1>Find and book top salons near you</h1>
-                    <p>Discover amazing services and book appointments instantly</p>
+                    <h1>Discover & Book Premium Beauty Services</h1>
+                    <p>Experience luxury at over 500+ top-rated salons and spas near you</p>
                     <div class="search-box">
-                        <input type="text" placeholder="Search for services, salons, or treatments...">
-                        <button><i class="fas fa-search"></i> Search</button>
+                        <input type="text" id="searchInput" placeholder="Search for services, salons, or treatments...">
+                        <button onclick="searchBusinesses()"><i class="fas fa-search"></i> Search</button>
                     </div>
                 </section>
 
                 <!-- Categories -->
                 <h2 class="section-title">Popular Categories</h2>
-                <div class="categories-grid">
-                    <div class="category-card">
+                <div class="categories-grid" id="categoriesGrid">
+                    <div class="category-card" onclick="filterByCategory('Hair Salon')">
                         <i class="fas fa-cut"></i>
                         <span>Hair Salon</span>
                     </div>
-                    <div class="category-card">
+                    <div class="category-card" onclick="filterByCategory('Nail Salon')">
                         <i class="fas fa-hand-sparkles"></i>
                         <span>Nail Salon</span>
                     </div>
-                    <div class="category-card">
+                    <div class="category-card" onclick="filterByCategory('Spa')">
                         <i class="fas fa-spa"></i>
-                        <span>Spa</span>
+                        <span>Spa & Wellness</span>
                     </div>
-                    <div class="category-card">
+                    <div class="category-card" onclick="filterByCategory('Massage')">
                         <i class="fas fa-massage"></i>
                         <span>Massage</span>
                     </div>
-                    <div class="category-card">
+                    <div class="category-card" onclick="filterByCategory('Facial')">
                         <i class="fas fa-face-smile"></i>
                         <span>Facial</span>
                     </div>
-                    <div class="category-card">
+                    <div class="category-card" onclick="filterByCategory('Lashes')">
                         <i class="fas fa-eye"></i>
-                        <span>Lashes</span>
+                        <span>Lash & Brow</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('Barbershop')">
+                        <i class="fas fa-razor"></i>
+                        <span>Barbershop</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('Makeup')">
+                        <i class="fas fa-brush"></i>
+                        <span>Makeup</span>
                     </div>
                 </div>
 
                 <!-- Featured Businesses -->
-                <h2 class="section-title">Popular Near You</h2>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2 class="section-title" style="margin-bottom: 0;">Premium Salons Near You</h2>
+                    <select id="sortFilter" onchange="sortBusinesses()" style="padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid #e2e8f0; background: white;">
+                        <option value="rating">Sort by Rating</option>
+                        <option value="distance">Sort by Distance</option>
+                        <option value="name">Sort by Name</option>
+                    </select>
+                </div>
                 <div class="businesses-grid" id="businessesGrid">
                     <!-- Business cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- My Bookings View -->
+            <div class="bookings-view" id="bookingsView">
+                <h1 class="section-title">My Bookings</h1>
+                <div class="tabs">
+                    <div class="tab active" onclick="filterBookings('upcoming')">Upcoming</div>
+                    <div class="tab" onclick="filterBookings('past')">Past</div>
+                    <div class="tab" onclick="filterBookings('cancelled')">Cancelled</div>
+                </div>
+                <div id="bookingsList" class="bookings-list">
+                    <!-- Bookings will be populated here -->
                 </div>
             </div>
 
@@ -648,41 +949,19 @@
             <div class="business-view" id="businessView">
                 <div class="dashboard-header">
                     <h1>Business Dashboard</h1>
-                    <button class="btn btn-primary" onclick="showAddServiceModal()">
-                        <i class="fas fa-plus"></i> Add Service
-                    </button>
+                    <div>
+                        <button class="btn btn-outline" onclick="showModal('addServiceModal')" style="margin-right: 1rem;">
+                            <i class="fas fa-plus"></i> Add Service
+                        </button>
+                        <button class="btn btn-outline" onclick="showModal('addStaffModal')">
+                            <i class="fas fa-user-plus"></i> Add Staff
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Stats -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
-                        <div class="stat-info">
-                            <h3>Today's Bookings</h3>
-                            <p id="todayBookings">12</p>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
-                        <div class="stat-info">
-                            <h3>Today's Revenue</h3>
-                            <p id="todayRevenue">$845</p>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-users"></i></div>
-                        <div class="stat-info">
-                            <h3>Total Customers</h3>
-                            <p id="totalCustomers">342</p>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
-                        <div class="stat-info">
-                            <h3>Growth</h3>
-                            <p id="growth">+23%</p>
-                        </div>
-                    </div>
+                <div class="stats-grid" id="businessStats">
+                    <!-- Stats will be populated -->
                 </div>
 
                 <!-- Charts -->
@@ -690,57 +969,191 @@
                     <canvas id="revenueChart"></canvas>
                 </div>
 
-                <!-- Calendar View -->
-                <div class="calendar-view">
-                    <div class="calendar-header">
+                <!-- Today's Schedule -->
+                <div style="background: white; border-radius: 20px; padding: 1.5rem; margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                         <h2>Today's Schedule</h2>
                         <div>
-                            <button class="btn btn-outline"><i class="fas fa-chevron-left"></i></button>
-                            <button class="btn btn-outline"><i class="fas fa-chevron-right"></i></button>
+                            <button class="btn btn-outline" onclick="previousDay()"><i class="fas fa-chevron-left"></i></button>
+                            <span style="margin: 0 1rem; font-weight: 500;" id="currentDate">March 17, 2024</span>
+                            <button class="btn btn-outline" onclick="nextDay()"><i class="fas fa-chevron-right"></i></button>
                         </div>
                     </div>
-                    <div id="appointmentsList">
-                        <!-- Appointments will be populated here -->
+                    <div class="appointments-list" id="appointmentsList">
+                        <!-- Appointments will be populated -->
                     </div>
+                </div>
+
+                <!-- Services Management -->
+                <h2 style="margin: 2rem 0 1rem;">Your Services</h2>
+                <div id="businessServicesList" class="services-list">
+                    <!-- Services will be populated -->
+                </div>
+
+                <!-- Staff Management -->
+                <h2 style="margin: 2rem 0 1rem;">Your Team</h2>
+                <div id="businessStaffList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <!-- Staff will be populated -->
                 </div>
             </div>
 
             <!-- Admin Panel View -->
             <div class="admin-view" id="adminView">
-                <h1>Admin Panel</h1>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-store"></i></div>
-                        <div class="stat-info">
-                            <h3>Total Businesses</h3>
-                            <p>45</p>
-                        </div>
+                <h1 class="section-title">Admin Panel</h1>
+                
+                <!-- Stats -->
+                <div class="stats-grid" id="adminStats">
+                    <!-- Admin stats will be populated -->
+                </div>
+                
+                <!-- Charts -->
+                <div class="chart-container">
+                    <canvas id="adminChart"></canvas>
+                </div>
+
+                <!-- Business Management -->
+                <h2 style="margin: 2rem 0 1rem;">Manage Businesses</h2>
+                <div style="background: white; border-radius: 20px; overflow-x: auto; margin-bottom: 2rem;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f8fafc;">
+                                <th style="padding: 1rem; text-align: left;">Business</th>
+                                <th style="padding: 1rem; text-align: left;">Owner</th>
+                                <th style="padding: 1rem; text-align: left;">Status</th>
+                                <th style="padding: 1rem; text-align: left;">Bookings</th>
+                                <th style="padding: 1rem; text-align: left;">Revenue</th>
+                                <th style="padding: 1rem; text-align: left;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminBusinessesList">
+                            <!-- Businesses will be populated -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- User Management -->
+                <h2 style="margin: 2rem 0 1rem;">Manage Users</h2>
+                <div style="background: white; border-radius: 20px; overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f8fafc;">
+                                <th style="padding: 1rem; text-align: left;">User</th>
+                                <th style="padding: 1rem; text-align: left;">Email</th>
+                                <th style="padding: 1rem; text-align: left;">Role</th>
+                                <th style="padding: 1rem; text-align: left;">Joined</th>
+                                <th style="padding: 1rem; text-align: left;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersList">
+                            <!-- Users will be populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Profile View -->
+            <div class="profile-view" id="profileView">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200&q=80" alt="Profile">
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-users"></i></div>
-                        <div class="stat-info">
-                            <h3>Total Users</h3>
-                            <p>1,234</p>
-                        </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">John Anderson</h2>
+                        <p id="profileEmail">john.anderson@email.com</p>
+                        <p><i class="fas fa-phone"></i> <span id="profilePhone">+1 (212) 555-7890</span></p>
+                        <p><i class="fas fa-map-marker-alt"></i> New York, NY</p>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-calendar"></i></div>
-                        <div class="stat-info">
-                            <h3>Total Bookings</h3>
-                            <p>5,678</p>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
-                        <div class="stat-info">
-                            <h3>Revenue</h3>
-                            <p>$89,432</p>
+                    <button class="btn btn-primary" onclick="showModal('editProfileModal')" style="margin-left: auto;">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+
+                <div class="tabs">
+                    <div class="tab active" onclick="showProfileTab('info')">Personal Info</div>
+                    <div class="tab" onclick="showProfileTab('preferences')">Preferences</div>
+                    <div class="tab" onclick="showProfileTab('payment')">Payment Methods</div>
+                </div>
+
+                <div id="profileInfo" class="profile-tab">
+                    <div style="background: white; padding: 2rem; border-radius: 20px;">
+                        <h3 style="margin-bottom: 1.5rem;">Personal Information</h3>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+                            <div>
+                                <label style="font-weight: 500; color: #6b7280;">First Name</label>
+                                <p id="displayFirstName" style="font-size: 1.1rem; font-weight: 500;">John</p>
+                            </div>
+                            <div>
+                                <label style="font-weight: 500; color: #6b7280;">Last Name</label>
+                                <p id="displayLastName" style="font-size: 1.1rem; font-weight: 500;">Anderson</p>
+                            </div>
+                            <div>
+                                <label style="font-weight: 500; color: #6b7280;">Email</label>
+                                <p id="displayEmail" style="font-size: 1.1rem; font-weight: 500;">john.anderson@email.com</p>
+                            </div>
+                            <div>
+                                <label style="font-weight: 500; color: #6b7280;">Phone</label>
+                                <p id="displayPhone" style="font-size: 1.1rem; font-weight: 500;">+1 (212) 555-7890</p>
+                            </div>
+                            <div>
+                                <label style="font-weight: 500; color: #6b7280;">Date of Birth</label>
+                                <p style="font-size: 1.1rem; font-weight: 500;">March 15, 1985</p>
+                            </div>
+                            <div>
+                                <label style="font-weight: 500; color: #6b7280;">Member Since</label>
+                                <p style="font-size: 1.1rem; font-weight: 500;">January 2024</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-                
-                <div class="chart-container">
-                    <canvas id="adminChart"></canvas>
+
+                <div id="profilePreferences" class="profile-tab" style="display: none;">
+                    <div style="background: white; padding: 2rem; border-radius: 20px;">
+                        <h3 style="margin-bottom: 1.5rem;">Notification Preferences</h3>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px;">
+                                <input type="checkbox" checked> Email notifications for booking confirmations
+                            </label>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px;">
+                                <input type="checkbox" checked> SMS reminders 24 hours before appointment
+                            </label>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px;">
+                                <input type="checkbox"> Promotional offers and updates
+                            </label>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px;">
+                                <input type="checkbox"> Newsletter subscription
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="profilePayment" class="profile-tab" style="display: none;">
+                    <div style="background: white; padding: 2rem; border-radius: 20px;">
+                        <h3 style="margin-bottom: 1.5rem;">Saved Payment Methods</h3>
+                        <div style="display: flex; align-items: center; gap: 1rem; padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 1rem;">
+                            <i class="fab fa-cc-visa" style="font-size: 3rem; color: #1a1f71;"></i>
+                            <div>
+                                <p style="font-weight: 600;">VISA •••• 4242</p>
+                                <p style="color: #6b7280;">Expires 12/25</p>
+                            </div>
+                            <span style="margin-left: auto; background: #e6f7e6; color: #10b981; padding: 0.25rem 0.75rem; border-radius: 20px;">Default</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem; padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 1rem;">
+                            <i class="fab fa-cc-mastercard" style="font-size: 3rem; color: #eb001b;"></i>
+                            <div>
+                                <p style="font-weight: 600;">Mastercard •••• 8888</p>
+                                <p style="color: #6b7280;">Expires 08/24</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; padding: 1rem;" onclick="showModal('addPaymentModal')">
+                            <i class="fas fa-plus"></i> Add New Payment Method
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -749,35 +1162,39 @@
         <div class="modal" id="bookingModal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2>Book Appointment</h2>
+                    <h2 id="bookingModalTitle">Book Appointment</h2>
                     <button class="close-btn" onclick="closeModal('bookingModal')">&times;</button>
                 </div>
                 <div id="bookingSteps">
                     <!-- Step 1: Select Service -->
                     <div class="booking-step" id="step1">
-                        <h3>Select Service</h3>
-                        <div id="servicesList"></div>
-                        <button class="btn btn-primary" onclick="nextStep(2)" style="width: 100%; margin-top: 1rem;">Continue</button>
+                        <h3 style="margin-bottom: 1rem;">Select Service</h3>
+                        <div id="servicesList" class="services-list"></div>
+                        <button class="btn btn-primary" onclick="nextStep(2)" style="width: 100%; margin-top: 1rem; padding: 1rem;" id="step1Btn">Continue</button>
                     </div>
 
                     <!-- Step 2: Select Staff -->
                     <div class="booking-step" id="step2" style="display: none;">
-                        <h3>Select Staff</h3>
+                        <h3 style="margin-bottom: 1rem;">Choose Your Specialist</h3>
                         <div class="staff-grid" id="staffList"></div>
                         <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-                            <button class="btn btn-outline" onclick="prevStep(1)" style="flex: 1;">Back</button>
-                            <button class="btn btn-primary" onclick="nextStep(3)" style="flex: 1;">Continue</button>
+                            <button class="btn btn-outline" onclick="prevStep(1)" style="flex: 1; padding: 0.75rem;">Back</button>
+                            <button class="btn btn-primary" onclick="nextStep(3)" style="flex: 1; padding: 0.75rem;" id="step2Btn">Continue</button>
                         </div>
                     </div>
 
                     <!-- Step 3: Select Time -->
                     <div class="booking-step" id="step3" style="display: none;">
-                        <h3>Select Date & Time</h3>
-                        <input type="date" id="bookingDate" class="form-control" style="width: 100%; padding: 0.5rem; margin-bottom: 1rem; border: 1px solid #e2e8f0; border-radius: 8px;">
+                        <h3 style="margin-bottom: 1rem;">Select Date & Time</h3>
+                        <input type="date" id="bookingDate" class="form-control" style="margin-bottom: 1rem; padding: 0.75rem;" min="">
                         <div class="time-slots" id="timeSlots"></div>
-                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-                            <button class="btn btn-outline" onclick="prevStep(2)" style="flex: 1;">Back</button>
-                            <button class="btn btn-primary" onclick="confirmBooking()" style="flex: 1;">Confirm Booking</button>
+                        <div style="margin: 1.5rem 0; background: #f8fafc; padding: 1rem; border-radius: 12px;">
+                            <h4 style="margin-bottom: 0.5rem;">Booking Summary</h4>
+                            <div id="bookingSummary" style="color: #4a5568;"></div>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-outline" onclick="prevStep(2)" style="flex: 1; padding: 0.75rem;">Back</button>
+                            <button class="btn btn-success" onclick="confirmBooking()" style="flex: 1; padding: 0.75rem;" id="confirmBookingBtn">Proceed to Payment</button>
                         </div>
                     </div>
                 </div>
@@ -788,35 +1205,319 @@
         <div class="modal" id="loginModal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2>Login</h2>
+                    <h2>Welcome Back</h2>
                     <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
                 </div>
                 <form onsubmit="handleLogin(event)">
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
-                        <input type="email" class="form-control" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px;" required>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" value="john@email.com" required>
                     </div>
-                    <div style="margin-bottom: 1.5rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Password</label>
-                        <input type="password" class="form-control" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px;" required>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" value="password123" required>
+                    </div>
+                    <div style="text-align: right; margin-bottom: 1.5rem;">
+                        <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Login</button>
                 </form>
-                <div style="text-align: center; margin: 1rem 0;">
-                    <span style="color: #6b7280;">or</span>
+                <div style="text-align: center; margin: 1.5rem 0; position: relative;">
+                    <span style="background: white; padding: 0 1rem; color: #6b7280;">or</span>
+                    <hr style="border: none; border-top: 1px solid #e2e8f0; position: absolute; top: 50%; width: 100%; z-index: -1;">
                 </div>
-                <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.5rem;" onclick="handleSocialLogin('google')">
-                    <i class="fab fa-google"></i> Continue with Google
+                <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.75rem; padding: 0.75rem;" onclick="handleSocialLogin('google')">
+                    <img src="https://www.google.com/favicon.ico" style="width: 18px; height: 18px; margin-right: 8px;"> Continue with Google
                 </button>
-                <button class="btn btn-outline" style="width: 100%;" onclick="handleSocialLogin('apple')">
-                    <i class="fab fa-apple"></i> Continue with Apple
+                <button class="btn btn-outline" style="width: 100%; padding: 0.75rem;" onclick="handleSocialLogin('apple')">
+                    <i class="fab fa-apple" style="margin-right: 8px;"></i> Continue with Apple
                 </button>
+                <p style="text-align: center; margin-top: 1.5rem;">
+                    Don't have an account? <a href="#" onclick="switchModal('signupModal')">Sign up</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Signup Modal -->
+        <div class="modal" id="signupModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Create Account</h2>
+                    <button class="close-btn" onclick="closeModal('signupModal')">&times;</button>
+                </div>
+                <form onsubmit="handleSignup(event)">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="signupFirstName" class="form-control" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="signupLastName" class="form-control" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" class="form-control" placeholder="john@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="signupPhone" class="form-control" placeholder="+1 234 567 8900" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" class="form-control" placeholder="Create password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Confirm password" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" required> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Create Account</button>
+                </form>
+                <p style="text-align: center; margin-top: 1.5rem;">
+                    Already have an account? <a href="#" onclick="switchModal('loginModal')">Log in</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Payment Modal -->
+        <div class="modal" id="paymentModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Complete Payment</h2>
+                    <button class="close-btn" onclick="closeModal('paymentModal')">&times;</button>
+                </div>
+                <div id="paymentDetails">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1.5rem; border-radius: 16px; color: white; margin-bottom: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem; opacity: 0.9;">Booking Summary</h4>
+                        <p id="paymentBookingSummary" style="font-size: 1.1rem; margin-bottom: 0.5rem;"></p>
+                        <p style="font-size: 2rem; font-weight: 700;" id="paymentTotal"></p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" class="form-control" placeholder="4242 4242 4242 4242" value="4242 4242 4242 4242">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" class="form-control" placeholder="MM/YY" value="12/25">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" class="form-control" placeholder="123" value="123">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" class="form-control" placeholder="John Doe" value="John Anderson">
+                    </div>
+                    
+                    <button class="btn btn-success" style="width: 100%; padding: 1rem; font-size: 1.1rem;" onclick="processPayment()">
+                        Pay Now <i class="fas fa-lock" style="margin-left: 8px;"></i>
+                    </button>
+                    <p style="text-align: center; margin-top: 1rem; color: #6b7280; font-size: 0.9rem;">
+                        <i class="fas fa-shield-alt"></i> Secure payment powered by Stripe
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Service Modal -->
+        <div class="modal" id="addServiceModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add New Service</h2>
+                    <button class="close-btn" onclick="closeModal('addServiceModal')">&times;</button>
+                </div>
+                <form onsubmit="addService(event)">
+                    <div class="form-group">
+                        <label>Service Name</label>
+                        <input type="text" id="serviceName" class="form-control" placeholder="e.g., Luxury Haircut" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="serviceDescription" class="form-control" placeholder="Describe the service" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Duration (minutes)</label>
+                        <input type="number" id="serviceDuration" class="form-control" placeholder="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" id="servicePrice" class="form-control" placeholder="50" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="serviceCategory" class="form-control">
+                            <option>Hair</option>
+                            <option>Nails</option>
+                            <option>Massage</option>
+                            <option>Facial</option>
+                            <option>Makeup</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Add Service</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Staff Modal -->
+        <div class="modal" id="addStaffModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add Team Member</h2>
+                    <button class="close-btn" onclick="closeModal('addStaffModal')">&times;</button>
+                </div>
+                <form onsubmit="addStaff(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="staffName" class="form-control" placeholder="Enter staff name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Position/Role</label>
+                        <input type="text" id="staffPosition" class="form-control" placeholder="e.g., Senior Stylist" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="staffEmail" class="form-control" placeholder="staff@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="staffPhone" class="form-control" placeholder="Phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Profile Image URL</label>
+                        <input type="url" id="staffImage" class="form-control" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label>Working Hours</label>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="time" id="staffStartTime" class="form-control" value="09:00">
+                            <span style="align-self: center;">to</span>
+                            <input type="time" id="staffEndTime" class="form-control" value="18:00">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Add Team Member</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Profile Modal -->
+        <div class="modal" id="editProfileModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Edit Profile</h2>
+                    <button class="close-btn" onclick="closeModal('editProfileModal')">&times;</button>
+                </div>
+                <form onsubmit="updateProfile(event)">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="editFirstName" class="form-control" value="John">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="editLastName" class="form-control" value="Anderson">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="editEmail" class="form-control" value="john.anderson@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="editPhone" class="form-control" value="+1 212 555 7890">
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" id="editAddress" class="form-control" value="New York, NY">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Payment Modal -->
+        <div class="modal" id="addPaymentModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add Payment Method</h2>
+                    <button class="close-btn" onclick="closeModal('addPaymentModal')">&times;</button>
+                </div>
+                <form onsubmit="addPaymentMethod(event)">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" class="form-control" placeholder="4242 4242 4242 4242" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" class="form-control" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" class="form-control" placeholder="123" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" class="form-control" placeholder="John Anderson" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" checked> Set as default payment method
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Add Card</button>
+                </form>
             </div>
         </div>
     </div>
 
     <script>
-        // Sample Data
+        // ==================== AI-GENERATED REAL IMAGES ====================
+        // Business Images (High-quality Unsplash images)
+        const businessImages = {
+            'Glamour Salon & Spa': 'https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+            'The Nail Bar': 'https://images.unsplash.com/photo-1610992235683-39bd2b2025d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+            'Serenity Spa': 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+            'Urban Barbershop': 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+            'Lash & Brow Studio': 'https://images.unsplash.com/photo-1583001936569-4a9c4e4b3b3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+            'default': 'https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+        };
+
+        // Staff Images (Professional headshots)
+        const staffImages = {
+            'Emma Watson': 'https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+            'James Smith': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+            'Sophia Lee': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+            'Lisa Brown': 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+            'Anna White': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+            'David Chen': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+            'Maria Garcia': 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+            'Mike Johnson': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+            'Chris Lee': 'https://images.unsplash.com/photo-1504257432389-52343af06ae3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+            'Nina Patel': 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+            'Amy Wilson': 'https://images.unsplash.com/photo-1524508762098-fd7f8e5f8f9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+            'default': 'https://images.unsplash.com/photo-1494790108777-2961285f93ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'
+        };
+
+        // ==================== DATA ====================
+        // Current user state
+        let currentUser = {
+            name: 'John Anderson',
+            email: 'john.anderson@email.com',
+            role: 'customer'
+        };
+        let isLoggedIn = true;
+
+        // Sample Businesses Data with AI images
         const businesses = [
             {
                 id: 1,
@@ -825,16 +1526,22 @@
                 rating: 4.8,
                 reviews: 234,
                 location: "2.3 km away",
-                image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80",
+                distance: 2.3,
+                image: businessImages['Glamour Salon & Spa'],
+                description: "Premier luxury salon offering cutting-edge hair services in a sophisticated environment",
+                address: "123 Madison Avenue, New York, NY 10001",
+                phone: "+1 (212) 555-0123",
+                email: "bookings@glamoursalon.com",
                 services: [
-                    { id: 1, name: "Haircut & Styling", duration: 60, price: 65 },
-                    { id: 2, name: "Hair Coloring", duration: 120, price: 120 },
-                    { id: 3, name: "Blow Dry", duration: 30, price: 45 }
+                    { id: 1, name: "Signature Haircut & Styling", duration: 60, price: 85, description: "Precision cut and professional styling by senior stylists" },
+                    { id: 2, name: "Premium Hair Coloring", duration: 120, price: 150, description: "Full color with premium organic products" },
+                    { id: 3, name: "Blowout & Styling", duration: 45, price: 55, description: "Professional blow dry and style" },
+                    { id: 4, name: "Keratin Treatment", duration: 150, price: 250, description: "Smoothing and strengthening treatment" }
                 ],
                 staff: [
-                    { id: 1, name: "Emma Watson", role: "Senior Stylist", avatar: "E" },
-                    { id: 2, name: "James Smith", role: "Color Specialist", avatar: "J" },
-                    { id: 3, name: "Sophia Lee", role: "Stylist", avatar: "S" }
+                    { id: 1, name: "Emma Watson", role: "Creative Director", avatar: staffImages['Emma Watson'], rating: 4.9, experience: "12 years" },
+                    { id: 2, name: "James Smith", role: "Color Specialist", avatar: staffImages['James Smith'], rating: 4.8, experience: "8 years" },
+                    { id: 3, name: "Sophia Lee", role: "Senior Stylist", avatar: staffImages['Sophia Lee'], rating: 4.7, experience: "6 years" }
                 ]
             },
             {
@@ -844,15 +1551,21 @@
                 rating: 4.9,
                 reviews: 567,
                 location: "1.5 km away",
-                image: "https://images.unsplash.com/photo-1610992235683-39bd2b2025d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80",
+                distance: 1.5,
+                image: businessImages['The Nail Bar'],
+                description: "Luxury nail care with organic products and artistic designs",
+                address: "456 Park Avenue, New York, NY 10022",
+                phone: "+1 (212) 555-0456",
+                email: "hello@thenailbar.com",
                 services: [
-                    { id: 4, name: "Manicure", duration: 45, price: 35 },
-                    { id: 5, name: "Pedicure", duration: 60, price: 55 },
-                    { id: 6, name: "Gel Nails", duration: 75, price: 65 }
+                    { id: 5, name: "Luxury Manicure", duration: 45, price: 45, description: "Spa manicure with massage and premium polish" },
+                    { id: 6, name: "Spa Pedicure", duration: 60, price: 65, description: "Deluxe pedicure with paraffin treatment" },
+                    { id: 7, name: "Gel Polish", duration: 75, price: 55, description: "Long-lasting gel application" },
+                    { id: 8, name: "Custom Nail Art", duration: 90, price: 85, description: "Hand-painted designs and embellishments" }
                 ],
                 staff: [
-                    { id: 4, name: "Lisa Brown", role: "Nail Artist", avatar: "L" },
-                    { id: 5, name: "Anna White", role: "Senior Nail Tech", avatar: "A" }
+                    { id: 4, name: "Lisa Brown", role: "Master Nail Artist", avatar: staffImages['Lisa Brown'], rating: 4.9, experience: "10 years" },
+                    { id: 5, name: "Anna White", role: "Senior Nail Tech", avatar: staffImages['Anna White'], rating: 4.8, experience: "7 years" }
                 ]
             },
             {
@@ -862,33 +1575,45 @@
                 rating: 4.7,
                 reviews: 189,
                 location: "3.8 km away",
-                image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80",
+                distance: 3.8,
+                image: businessImages['Serenity Spa'],
+                description: "Tranquil wellness retreat offering therapeutic treatments",
+                address: "789 Broadway, New York, NY 10003",
+                phone: "+1 (212) 555-0789",
+                email: "spa@serenity.com",
                 services: [
-                    { id: 7, name: "Swedish Massage", duration: 60, price: 90 },
-                    { id: 8, name: "Deep Tissue Massage", duration: 90, price: 130 },
-                    { id: 9, name: "Facial Treatment", duration: 60, price: 85 }
+                    { id: 9, name: "Swedish Massage", duration: 60, price: 110, description: "Relaxing full-body massage" },
+                    { id: 10, name: "Deep Tissue Massage", duration: 90, price: 150, description: "Intense muscle therapy" },
+                    { id: 11, name: "Organic Facial", duration: 75, price: 135, description: "Rejuvenating facial with organic products" },
+                    { id: 12, name: "Body Wrap", duration: 90, price: 160, description: "Detoxifying body treatment" }
                 ],
                 staff: [
-                    { id: 6, name: "David Chen", role: "Massage Therapist", avatar: "D" },
-                    { id: 7, name: "Maria Garcia", role: "Esthetician", avatar: "M" }
+                    { id: 6, name: "David Chen", role: "Senior Massage Therapist", avatar: staffImages['David Chen'], rating: 4.9, experience: "15 years" },
+                    { id: 7, name: "Maria Garcia", role: "Esthetician", avatar: staffImages['Maria Garcia'], rating: 4.8, experience: "9 years" }
                 ]
             },
             {
                 id: 4,
                 name: "Urban Barbershop",
                 category: "Barbershop",
-                rating: 4.6,
-                reviews: 312,
+                rating: 4.8,
+                reviews: 412,
                 location: "0.8 km away",
-                image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80",
+                distance: 0.8,
+                image: businessImages['Urban Barbershop'],
+                description: "Classic barbering with modern techniques",
+                address: "321 Lexington Ave, New York, NY 10016",
+                phone: "+1 (212) 555-0321",
+                email: "cuts@urbanbarber.com",
                 services: [
-                    { id: 10, name: "Men's Haircut", duration: 30, price: 40 },
-                    { id: 11, name: "Beard Trim", duration: 20, price: 25 },
-                    { id: 12, name: "Hot Shave", duration: 45, price: 50 }
+                    { id: 13, name: "Executive Haircut", duration: 45, price: 55, description: "Precision cut with hot towel finish" },
+                    { id: 14, name: "Royal Beard Trim", duration: 30, price: 35, description: "Detailed beard shaping and trim" },
+                    { id: 15, name: "Hot Towel Shave", duration: 60, price: 65, description: "Traditional straight razor shave" },
+                    { id: 16, name: "VIP Grooming Package", duration: 90, price: 110, description: "Haircut, beard trim, and facial" }
                 ],
                 staff: [
-                    { id: 8, name: "Mike Johnson", role: "Master Barber", avatar: "M" },
-                    { id: 9, name: "Chris Lee", role: "Barber", avatar: "C" }
+                    { id: 8, name: "Mike Johnson", role: "Master Barber", avatar: staffImages['Mike Johnson'], rating: 4.9, experience: "14 years" },
+                    { id: 9, name: "Chris Lee", role: "Barber", avatar: staffImages['Chris Lee'], rating: 4.7, experience: "5 years" }
                 ]
             },
             {
@@ -896,45 +1621,289 @@
                 name: "Lash & Brow Studio",
                 category: "Lashes",
                 rating: 4.9,
-                reviews: 156,
+                reviews: 256,
                 location: "2.1 km away",
-                image: "https://images.unsplash.com/photo-1583001936569-4a9c4e4b3b3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80",
+                distance: 2.1,
+                image: businessImages['Lash & Brow Studio'],
+                description: "Specialists in lash extensions and brow artistry",
+                address: "567 Madison Ave, New York, NY 10021",
+                phone: "+1 (212) 555-0567",
+                email: "beauty@lashstudio.com",
                 services: [
-                    { id: 13, name: "Classic Lashes", duration: 90, price: 120 },
-                    { id: 14, name: "Volume Lashes", duration: 120, price: 150 },
-                    { id: 15, name: "Brow Lamination", duration: 60, price: 75 }
+                    { id: 17, name: "Classic Lash Extensions", duration: 90, price: 140, description: "Natural-looking individual lashes" },
+                    { id: 18, name: "Volume Lashes", duration: 120, price: 180, description: "Full, dramatic lash set" },
+                    { id: 19, name: "Brow Lamination", duration: 60, price: 85, description: "Brow styling and setting" },
+                    { id: 20, name: "Lash Lift & Tint", duration: 75, price: 95, description: "Natural lash enhancement" }
                 ],
                 staff: [
-                    { id: 10, name: "Nina Patel", role: "Lash Artist", avatar: "N" },
-                    { id: 11, name: "Amy Wilson", role: "Brow Specialist", avatar: "A" }
+                    { id: 10, name: "Nina Patel", role: "Master Lash Artist", avatar: staffImages['Nina Patel'], rating: 4.9, experience: "8 years" },
+                    { id: 11, name: "Amy Wilson", role: "Brow Specialist", avatar: staffImages['Amy Wilson'], rating: 4.8, experience: "6 years" }
                 ]
             }
+        ];
+
+        // Sample bookings with realistic data
+        let bookings = [
+            {
+                id: 1,
+                businessId: 1,
+                businessName: "Glamour Salon & Spa",
+                businessImage: businessImages['Glamour Salon & Spa'],
+                serviceName: "Signature Haircut & Styling",
+                staffName: "Emma Watson",
+                staffImage: staffImages['Emma Watson'],
+                date: "2024-03-25",
+                time: "10:00 AM",
+                price: 85,
+                status: "confirmed",
+                customerName: "John Anderson",
+                customerEmail: "john.anderson@email.com"
+            },
+            {
+                id: 2,
+                businessId: 2,
+                businessName: "The Nail Bar",
+                businessImage: businessImages['The Nail Bar'],
+                serviceName: "Luxury Manicure",
+                staffName: "Lisa Brown",
+                staffImage: staffImages['Lisa Brown'],
+                date: "2024-03-26",
+                time: "2:30 PM",
+                price: 45,
+                status: "confirmed",
+                customerName: "John Anderson",
+                customerEmail: "john.anderson@email.com"
+            },
+            {
+                id: 3,
+                businessId: 3,
+                businessName: "Serenity Spa",
+                businessImage: businessImages['Serenity Spa'],
+                serviceName: "Swedish Massage",
+                staffName: "David Chen",
+                staffImage: staffImages['David Chen'],
+                date: "2024-03-20",
+                time: "11:00 AM",
+                price: 110,
+                status: "completed",
+                customerName: "John Anderson",
+                customerEmail: "john.anderson@email.com"
+            },
+            {
+                id: 4,
+                businessId: 4,
+                businessName: "Urban Barbershop",
+                businessImage: businessImages['Urban Barbershop'],
+                serviceName: "Executive Haircut",
+                staffName: "Mike Johnson",
+                staffImage: staffImages['Mike Johnson'],
+                date: "2024-03-15",
+                time: "3:00 PM",
+                price: 55,
+                status: "cancelled",
+                customerName: "John Anderson",
+                customerEmail: "john.anderson@email.com"
+            },
+            {
+                id: 5,
+                businessId: 5,
+                businessName: "Lash & Brow Studio",
+                businessImage: businessImages['Lash & Brow Studio'],
+                serviceName: "Classic Lash Extensions",
+                staffName: "Nina Patel",
+                staffImage: staffImages['Nina Patel'],
+                date: "2024-03-28",
+                time: "4:00 PM",
+                price: 140,
+                status: "confirmed",
+                customerName: "John Anderson",
+                customerEmail: "john.anderson@email.com"
+            }
+        ];
+
+        // Sample users
+        const users = [
+            { id: 1, name: "John Anderson", email: "john.anderson@email.com", role: "customer", joined: "2024-01-15", avatar: staffImages['default'] },
+            { id: 2, name: "Sarah Johnson", email: "sarah.j@email.com", role: "customer", joined: "2024-02-01", avatar: staffImages['Sophia Lee'] },
+            { id: 3, name: "Mike Johnson", email: "mike@urbanbarber.com", role: "business_owner", joined: "2024-01-10", avatar: staffImages['Mike Johnson'] },
+            { id: 4, name: "Emma Watson", email: "emma@glamoursalon.com", role: "staff", joined: "2024-01-20", avatar: staffImages['Emma Watson'] },
+            { id: 5, name: "Admin User", email: "admin@bookease.com", role: "admin", joined: "2024-01-01", avatar: staffImages['David Chen'] }
         ];
 
         // Current booking state
         let currentBusiness = null;
         let selectedService = null;
         let selectedStaff = null;
+        let selectedDate = null;
         let selectedTime = null;
 
-        // Initialize page
+        // ==================== INITIALIZATION ====================
         document.addEventListener('DOMContentLoaded', function() {
             displayBusinesses();
+            updateAuthUI();
             initializeCharts();
-            generateTimeSlots();
+            updateBusinessStats();
+            updateAdminStats();
+            displayBookings();
+            displayBusinessServices();
+            displayBusinessStaff();
+            displayAdminBusinesses();
+            displayAdminUsers();
+            setMinDate();
+            updateProfileDisplay();
         });
 
-        // Display businesses
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').min = today;
+            document.getElementById('bookingDate').value = today;
+            selectedDate = today;
+        }
+
+        function updateProfileDisplay() {
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('userName').textContent = currentUser.name.split(' ')[0];
+        }
+
+        // ==================== VIEW MANAGEMENT ====================
+        function switchView(view) {
+            document.querySelectorAll('.customer-view, .business-view, .admin-view, .profile-view, .bookings-view').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById(view + 'View').classList.add('active');
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            if (view === 'business') {
+                updateBusinessStats();
+                displayBusinessServices();
+                displayBusinessStaff();
+            } else if (view === 'admin') {
+                updateAdminStats();
+                displayAdminBusinesses();
+                displayAdminUsers();
+            } else if (view === 'bookings') {
+                displayBookings();
+            }
+        }
+
+        // ==================== AUTHENTICATION ====================
+        function updateAuthUI() {
+            if (isLoggedIn && currentUser) {
+                document.getElementById('authButtons').style.display = 'none';
+                document.getElementById('userMenu').style.display = 'flex';
+                document.getElementById('userName').textContent = currentUser.name.split(' ')[0];
+            } else {
+                document.getElementById('authButtons').style.display = 'flex';
+                document.getElementById('userMenu').style.display = 'none';
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (email && password) {
+                currentUser = {
+                    name: 'John Anderson',
+                    email: email,
+                    role: 'customer'
+                };
+                isLoggedIn = true;
+                updateAuthUI();
+                closeModal('loginModal');
+                showNotification('Welcome Back!', `Successfully logged in as ${email}`);
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const firstName = document.getElementById('signupFirstName').value;
+            const lastName = document.getElementById('signupLastName').value;
+            const email = document.getElementById('signupEmail').value;
+            
+            currentUser = {
+                name: firstName + ' ' + lastName,
+                email: email,
+                role: 'customer'
+            };
+            isLoggedIn = true;
+            updateAuthUI();
+            closeModal('signupModal');
+            showNotification('Welcome to BookEase!', 'Your account has been created successfully');
+        }
+
+        function handleSocialLogin(provider) {
+            showNotification('Login Successful', `Connected with ${provider}`);
+            closeModal('loginModal');
+            closeModal('signupModal');
+            isLoggedIn = true;
+            currentUser = { name: 'John Anderson', email: 'john.anderson@email.com', role: 'customer' };
+            updateAuthUI();
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            currentUser = null;
+            updateAuthUI();
+            switchView('customer');
+            showNotification('Logged Out', 'You have been successfully logged out.');
+        }
+
+        function showForgotPassword() {
+            showNotification('Password Reset', 'Reset link sent to your email');
+        }
+
+        // ==================== MODAL MANAGEMENT ====================
+        function showModal(modalId) {
+            if (!isLoggedIn && (modalId !== 'loginModal' && modalId !== 'signupModal')) {
+                showModal('loginModal');
+                showNotification('Login Required', 'Please login to continue');
+                return;
+            }
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function switchModal(modalId) {
+            document.querySelectorAll('.modal').forEach(el => el.classList.remove('active'));
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        // ==================== NOTIFICATIONS ====================
+        function showNotification(title, message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <h4 style="margin-bottom: 0.25rem;">${title}</h4>
+                <p style="opacity: 0.9;">${message}</p>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // ==================== BUSINESS DISPLAY ====================
         function displayBusinesses() {
             const grid = document.getElementById('businessesGrid');
             grid.innerHTML = businesses.map(business => `
                 <div class="business-card" onclick="selectBusiness(${business.id})">
                     <div class="business-image">
-                        <img src="${business.image}" alt="${business.name}">
+                        <img src="${business.image}" alt="${business.name}" loading="lazy">
                     </div>
                     <div class="business-info">
+                        <span class="business-category">${business.category}</span>
                         <h3 class="business-name">${business.name}</h3>
-                        <p class="business-category">${business.category}</p>
                         <div class="business-rating">
                             <div class="stars">
                                 ${generateStars(business.rating)}
@@ -944,6 +1913,7 @@
                         <p class="business-location">
                             <i class="fas fa-map-marker-alt"></i> ${business.location}
                         </p>
+                        <p style="color: #667eea; font-weight: 600; margin-top: 0.5rem;">${business.services.length} services available</p>
                     </div>
                 </div>
             `).join('');
@@ -962,40 +1932,80 @@
             return stars;
         }
 
-        // Switch views
-        function switchView(view) {
-            document.querySelectorAll('.customer-view, .business-view, .admin-view').forEach(el => {
-                el.classList.remove('active');
-            });
-            document.getElementById(view + 'View').classList.add('active');
-            
-            // Update nav links
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                link.classList.remove('active');
-            });
-            event.target.classList.add('active');
-
-            if (view === 'business') {
-                updateDashboardData();
+        function searchBusinesses() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm) {
+                const filtered = businesses.filter(b => 
+                    b.name.toLowerCase().includes(searchTerm) || 
+                    b.category.toLowerCase().includes(searchTerm) ||
+                    b.services.some(s => s.name.toLowerCase().includes(searchTerm))
+                );
+                displayFilteredBusinesses(filtered);
+                showNotification('Search Results', `Found ${filtered.length} businesses matching "${searchTerm}"`);
             }
         }
 
-        // Business selection
-        function selectBusiness(businessId) {
-            currentBusiness = businesses.find(b => b.id === businessId);
-            showBookingModal();
+        function filterByCategory(category) {
+            const filtered = businesses.filter(b => b.category === category);
+            displayFilteredBusinesses(filtered);
+            showNotification('Category Filter', `Showing ${filtered.length} ${category} services`);
         }
 
-        // Booking modal
-        function showBookingModal() {
-            document.getElementById('bookingModal').classList.add('active');
+        function displayFilteredBusinesses(filteredBusinesses) {
+            const grid = document.getElementById('businessesGrid');
+            if (filteredBusinesses.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; padding: 2rem; color: #6b7280;">No businesses found</p>';
+                return;
+            }
+            grid.innerHTML = filteredBusinesses.map(business => `
+                <div class="business-card" onclick="selectBusiness(${business.id})">
+                    <div class="business-image">
+                        <img src="${business.image}" alt="${business.name}">
+                    </div>
+                    <div class="business-info">
+                        <span class="business-category">${business.category}</span>
+                        <h3 class="business-name">${business.name}</h3>
+                        <div class="business-rating">
+                            <div class="stars">
+                                ${generateStars(business.rating)}
+                            </div>
+                            <span class="rating-count">${business.rating} (${business.reviews} reviews)</span>
+                        </div>
+                        <p class="business-location">
+                            <i class="fas fa-map-marker-alt"></i> ${business.location}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function sortBusinesses() {
+            const sortBy = document.getElementById('sortFilter').value;
+            let sorted = [...businesses];
+            
+            if (sortBy === 'rating') {
+                sorted.sort((a, b) => b.rating - a.rating);
+            } else if (sortBy === 'distance') {
+                sorted.sort((a, b) => a.distance - b.distance);
+            } else if (sortBy === 'name') {
+                sorted.sort((a, b) => a.name.localeCompare(b.name));
+            }
+            
+            displayFilteredBusinesses(sorted);
+        }
+
+        // ==================== BOOKING FLOW ====================
+        function selectBusiness(businessId) {
+            if (!isLoggedIn) {
+                showModal('loginModal');
+                showNotification('Login Required', 'Please login to book an appointment');
+                return;
+            }
+            currentBusiness = businesses.find(b => b.id === businessId);
+            showModal('bookingModal');
             resetBookingSteps();
             showStep(1);
             displayServices();
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.remove('active');
         }
 
         function resetBookingSteps() {
@@ -1011,12 +2021,15 @@
 
         function nextStep(step) {
             if (step === 2 && !selectedService) {
-                alert('Please select a service');
+                showNotification('Error', 'Please select a service');
                 return;
             }
             if (step === 3 && !selectedStaff) {
-                alert('Please select a staff member');
+                showNotification('Error', 'Please select a specialist');
                 return;
+            }
+            if (step === 3) {
+                updateBookingSummary();
             }
             showStep(step);
         }
@@ -1031,7 +2044,7 @@
                 <div class="service-item ${selectedService?.id === service.id ? 'selected' : ''}" onclick="selectService(${service.id})">
                     <div class="service-info">
                         <h3>${service.name}</h3>
-                        <p>${service.duration} minutes</p>
+                        <p>${service.duration} min • ${service.description}</p>
                     </div>
                     <div class="service-price">$${service.price}</div>
                 </div>
@@ -1040,7 +2053,7 @@
 
         function selectService(serviceId) {
             selectedService = currentBusiness.services.find(s => s.id === serviceId);
-            displayServices(); // Refresh to show selected state
+            displayServices();
             displayStaff();
         }
 
@@ -1048,93 +2061,487 @@
             const staffList = document.getElementById('staffList');
             staffList.innerHTML = currentBusiness.staff.map(staff => `
                 <div class="staff-card ${selectedStaff?.id === staff.id ? 'selected' : ''}" onclick="selectStaff(${staff.id})">
-                    <div class="staff-avatar">${staff.avatar}</div>
+                    <div class="staff-avatar">
+                        <img src="${staff.avatar}" alt="${staff.name}">
+                    </div>
                     <h4>${staff.name}</h4>
                     <p style="font-size: 0.8rem; color: #6b7280;">${staff.role}</p>
+                    <p style="font-size: 0.8rem; color: #fbbf24; margin-top: 0.25rem;">${generateStars(staff.rating)}</p>
+                    <p style="font-size: 0.7rem; color: #667eea;">${staff.experience}</p>
                 </div>
             `).join('');
         }
 
         function selectStaff(staffId) {
             selectedStaff = currentBusiness.staff.find(s => s.id === staffId);
-            displayStaff(); // Refresh to show selected state
+            displayStaff();
+            generateTimeSlots();
         }
 
         function generateTimeSlots() {
             const slots = ['9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', 
-                          '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM', 
-                          '4:00 PM', '4:30 PM', '5:00 PM'];
+                          '12:00 PM', '12:30 PM', '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM', 
+                          '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM', '5:00 PM', '5:30 PM'];
             
             const timeSlotsDiv = document.getElementById('timeSlots');
-            timeSlotsDiv.innerHTML = slots.map(time => `
-                <div class="time-slot available" onclick="selectTimeSlot('${time}')">${time}</div>
-            `).join('');
+            timeSlotsDiv.innerHTML = slots.map(time => {
+                // Randomly mark some slots as booked
+                const isBooked = Math.random() > 0.8;
+                return `
+                    <div class="time-slot ${isBooked ? 'booked' : 'available'}" 
+                         onclick="${!isBooked ? 'selectTimeSlot(\'' + time + '\')' : ''}">
+                        ${time}
+                    </div>
+                `;
+            }).join('');
         }
 
         function selectTimeSlot(time) {
             document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
             event.target.classList.add('selected');
             selectedTime = time;
+            updateBookingSummary();
         }
 
+        function updateBookingSummary() {
+            const summary = document.getElementById('bookingSummary');
+            if (selectedService && selectedStaff && selectedDate && selectedTime) {
+                summary.innerHTML = `
+                    <p><strong>Service:</strong> ${selectedService.name}</p>
+                    <p><strong>Specialist:</strong> ${selectedStaff.name}</p>
+                    <p><strong>Date:</strong> ${new Date(selectedDate).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                    <p><strong>Time:</strong> ${selectedTime}</p>
+                    <p><strong>Duration:</strong> ${selectedService.duration} minutes</p>
+                    <p style="font-size: 1.2rem; font-weight: 700; color: #667eea; margin-top: 0.5rem;">Total: $${selectedService.price}</p>
+                `;
+            }
+        }
+
+        document.getElementById('bookingDate').addEventListener('change', function(e) {
+            selectedDate = e.target.value;
+            updateBookingSummary();
+        });
+
         function confirmBooking() {
-            if (!selectedTime) {
-                alert('Please select a time slot');
+            if (!selectedService || !selectedStaff || !selectedDate || !selectedTime) {
+                showNotification('Error', 'Please complete all booking details');
                 return;
             }
 
-            alert(`Booking confirmed!\n\nBusiness: ${currentBusiness.name}\nService: ${selectedService.name}\nStaff: ${selectedStaff.name}\nTime: ${document.getElementById('bookingDate').value} at ${selectedTime}\nTotal: $${selectedService.price}`);
             closeModal('bookingModal');
+            showModal('paymentModal');
             
-            // Show success notification
-            showNotification('Booking Confirmed!', 'Your appointment has been booked successfully.');
+            // Update payment summary
+            document.getElementById('paymentBookingSummary').innerHTML = `
+                ${selectedService.name}<br>
+                with ${selectedStaff.name}<br>
+                ${new Date(selectedDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${selectedTime}
+            `;
+            document.getElementById('paymentTotal').textContent = `$${selectedService.price}`;
         }
 
-        // Show notification
-        function showNotification(title, message) {
-            // Create notification element
-            const notification = document.createElement('div');
-            notification.style.cssText = `
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                color: white;
-                padding: 1rem 1.5rem;
-                border-radius: 12px;
-                box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
-                z-index: 2000;
-                animation: slideIn 0.3s ease;
-            `;
-            notification.innerHTML = `
-                <h4 style="margin-bottom: 0.25rem;">${title}</h4>
-                <p style="opacity: 0.9;">${message}</p>
-            `;
-            document.body.appendChild(notification);
-
-            // Add animation
-            const style = document.createElement('style');
-            style.textContent = `
-                @keyframes slideIn {
-                    from {
-                        transform: translateX(100%);
-                        opacity: 0;
-                    }
-                    to {
-                        transform: translateX(0);
-                        opacity: 1;
-                    }
-                }
-            `;
-            document.head.appendChild(style);
-
-            // Remove after 3 seconds
-            setTimeout(() => {
-                notification.remove();
-            }, 3000);
+        function processPayment() {
+            closeModal('paymentModal');
+            
+            // Create new booking
+            const newBooking = {
+                id: bookings.length + 1,
+                businessId: currentBusiness.id,
+                businessName: currentBusiness.name,
+                businessImage: currentBusiness.image,
+                serviceName: selectedService.name,
+                staffName: selectedStaff.name,
+                staffImage: selectedStaff.avatar,
+                date: selectedDate,
+                time: selectedTime,
+                price: selectedService.price,
+                status: 'confirmed',
+                customerName: currentUser?.name || 'John Anderson',
+                customerEmail: currentUser?.email || 'john.anderson@email.com'
+            };
+            
+            bookings.push(newBooking);
+            
+            showNotification('Booking Confirmed!', `Your appointment is confirmed for ${new Date(selectedDate).toLocaleDateString()} at ${selectedTime}`);
+            
+            // Reset booking state
+            resetBookingSteps();
         }
 
-        // Initialize charts
+        function addPaymentMethod(event) {
+            event.preventDefault();
+            closeModal('addPaymentModal');
+            showNotification('Success', 'Payment method added successfully');
+        }
+
+        // ==================== BOOKINGS MANAGEMENT ====================
+        function displayBookings(filter = 'upcoming') {
+            const bookingsList = document.getElementById('bookingsList');
+            const today = new Date().toISOString().split('T')[0];
+            
+            let filteredBookings = bookings.filter(b => {
+                if (filter === 'upcoming') return b.date >= today && b.status === 'confirmed';
+                if (filter === 'past') return b.date < today && b.status === 'completed';
+                if (filter === 'cancelled') return b.status === 'cancelled';
+                return true;
+            });
+
+            if (filteredBookings.length === 0) {
+                bookingsList.innerHTML = '<p style="text-align: center; padding: 3rem; color: #6b7280;">No bookings found</p>';
+                return;
+            }
+
+            bookingsList.innerHTML = filteredBookings.map(booking => `
+                <div class="booking-card">
+                    <div style="display: flex; gap: 1rem;">
+                        <img src="${booking.businessImage}" style="width: 80px; height: 80px; border-radius: 12px; object-fit: cover;">
+                        <div style="flex: 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: start;">
+                                <div>
+                                    <h3 style="margin-bottom: 0.25rem;">${booking.businessName}</h3>
+                                    <p style="color: #667eea; font-weight: 500;">${booking.serviceName}</p>
+                                </div>
+                                <span class="appointment-status status-${booking.status}">${booking.status}</span>
+                            </div>
+                            <div style="display: flex; gap: 1.5rem; margin-top: 0.75rem; flex-wrap: wrap;">
+                                <p><img src="${booking.staffImage}" style="width: 24px; height: 24px; border-radius: 50%; margin-right: 0.5rem; object-fit: cover;">${booking.staffName}</p>
+                                <p><i class="fas fa-calendar"></i> ${new Date(booking.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p>
+                                <p><i class="fas fa-clock"></i> ${booking.time}</p>
+                                <p><i class="fas fa-dollar-sign"></i> $${booking.price}</p>
+                            </div>
+                            ${booking.status === 'confirmed' ? `
+                                <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                                    <button class="btn btn-outline" onclick="rescheduleBooking(${booking.id})">Reschedule</button>
+                                    <button class="btn btn-danger" onclick="cancelBooking(${booking.id})">Cancel</button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterBookings(filter) {
+            document.querySelectorAll('.tabs .tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            displayBookings(filter);
+        }
+
+        function cancelBooking(bookingId) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                const booking = bookings.find(b => b.id === bookingId);
+                booking.status = 'cancelled';
+                displayBookings('upcoming');
+                showNotification('Booking Cancelled', 'Your booking has been cancelled successfully');
+            }
+        }
+
+        function rescheduleBooking(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            currentBusiness = businesses.find(b => b.id === booking.businessId);
+            selectedService = currentBusiness.services.find(s => s.name === booking.serviceName);
+            selectedStaff = currentBusiness.staff.find(s => s.name === booking.staffName);
+            
+            showModal('bookingModal');
+            showStep(3);
+            updateBookingSummary();
+        }
+
+        // ==================== BUSINESS DASHBOARD ====================
+        function updateBusinessStats() {
+            const stats = document.getElementById('businessStats');
+            const today = new Date().toISOString().split('T')[0];
+            const todayBookings = bookings.filter(b => b.date === today).length;
+            const todayRevenue = bookings
+                .filter(b => b.date === today)
+                .reduce((sum, b) => sum + b.price, 0);
+            const totalCustomers = [...new Set(bookings.map(b => b.customerEmail))].length;
+            
+            stats.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <h3>Today's Bookings</h3>
+                        <p>${todayBookings}</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-info">
+                        <h3>Today's Revenue</h3>
+                        <p>$${todayRevenue}</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Customers</h3>
+                        <p>${totalCustomers}</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-info">
+                        <h3>Monthly Growth</h3>
+                        <p>+23%</p>
+                    </div>
+                </div>
+            `;
+
+            // Update current date display
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+
+            // Update appointments list
+            const appointmentsList = document.getElementById('appointmentsList');
+            const todayAppointments = bookings.filter(b => b.date === today);
+            
+            if (todayAppointments.length === 0) {
+                appointmentsList.innerHTML = '<p style="text-align: center; padding: 2rem; color: #6b7280;">No appointments scheduled for today</p>';
+            } else {
+                appointmentsList.innerHTML = todayAppointments.map(booking => `
+                    <div class="appointment-item">
+                        <div class="appointment-time">${booking.time}</div>
+                        <img src="${booking.staffImage}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <div style="flex: 1;">
+                            <strong>${booking.serviceName}</strong>
+                            <p style="color: #6b7280; font-size: 0.9rem;">${booking.customerName} with ${booking.staffName}</p>
+                        </div>
+                        <span class="appointment-status status-${booking.status}">${booking.status}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function displayBusinessServices() {
+            const servicesList = document.getElementById('businessServicesList');
+            servicesList.innerHTML = businesses[0].services.map(service => `
+                <div class="service-item" style="cursor: default;">
+                    <div class="service-info">
+                        <h3>${service.name}</h3>
+                        <p>${service.duration} min • ${service.description}</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span class="service-price">$${service.price}</span>
+                        <button class="btn btn-outline" onclick="editService(${service.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger" onclick="deleteService(${service.id})"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayBusinessStaff() {
+            const staffList = document.getElementById('businessStaffList');
+            staffList.innerHTML = businesses[0].staff.map(staff => `
+                <div class="staff-card" style="cursor: default; text-align: left; padding: 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <img src="${staff.avatar}" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h4>${staff.name}</h4>
+                            <p style="color: #6b7280;">${staff.role}</p>
+                            <p style="color: #fbbf24;">${generateStars(staff.rating)}</p>
+                        </div>
+                    </div>
+                    <p style="color: #667eea; margin-bottom: 1rem;">${staff.experience} experience</p>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-outline" style="flex: 1;" onclick="editStaff(${staff.id})">Edit</button>
+                        <button class="btn btn-danger" style="flex: 1;" onclick="deleteStaff(${staff.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addService(event) {
+            event.preventDefault();
+            closeModal('addServiceModal');
+            showNotification('Success', 'New service added successfully');
+        }
+
+        function addStaff(event) {
+            event.preventDefault();
+            closeModal('addStaffModal');
+            showNotification('Success', 'New team member added successfully');
+        }
+
+        function editService(serviceId) {
+            showNotification('Info', 'Edit service feature coming soon');
+        }
+
+        function deleteService(serviceId) {
+            if (confirm('Are you sure you want to delete this service?')) {
+                showNotification('Success', 'Service deleted successfully');
+            }
+        }
+
+        function editStaff(staffId) {
+            showNotification('Info', 'Edit staff feature coming soon');
+        }
+
+        function deleteStaff(staffId) {
+            if (confirm('Are you sure you want to remove this team member?')) {
+                showNotification('Success', 'Staff member removed successfully');
+            }
+        }
+
+        function previousDay() {
+            showNotification('Info', 'Viewing previous day');
+        }
+
+        function nextDay() {
+            showNotification('Info', 'Viewing next day');
+        }
+
+        // ==================== ADMIN PANEL ====================
+        function updateAdminStats() {
+            const stats = document.getElementById('adminStats');
+            const totalRevenue = bookings.reduce((sum, b) => sum + b.price, 0);
+            
+            stats.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-store"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Businesses</h3>
+                        <p>${businesses.length}</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Users</h3>
+                        <p>${users.length}</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Bookings</h3>
+                        <p>${bookings.length}</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Revenue</h3>
+                        <p>$${totalRevenue}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function displayAdminBusinesses() {
+            const list = document.getElementById('adminBusinessesList');
+            list.innerHTML = businesses.map(business => {
+                const businessBookings = bookings.filter(b => b.businessId === business.id);
+                const revenue = businessBookings.reduce((sum, b) => sum + b.price, 0);
+                
+                return `
+                    <tr>
+                        <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <img src="${business.image}" style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;">
+                                <div>
+                                    <strong>${business.name}</strong><br>
+                                    <small style="color: #6b7280;">${business.category}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">${business.email}</td>
+                        <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                            <span style="background: #e6f7e6; color: #10b981; padding: 0.25rem 0.75rem; border-radius: 20px;">Active</span>
+                        </td>
+                        <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">${businessBookings.length}</td>
+                        <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">$${revenue}</td>
+                        <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                            <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="editBusiness(${business.id})">Edit</button>
+                            <button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="suspendBusiness(${business.id})">Suspend</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function displayAdminUsers() {
+            const list = document.getElementById('adminUsersList');
+            list.innerHTML = users.map(user => `
+                <tr>
+                    <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <img src="${user.avatar}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                            <div>
+                                <strong>${user.name}</strong><br>
+                                <small style="color: #6b7280;">${user.role}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">${user.email}</td>
+                    <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                        <span style="background: #e6f7e6; color: #10b981; padding: 0.25rem 0.75rem; border-radius: 20px;">${user.role}</span>
+                    </td>
+                    <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">${user.joined}</td>
+                    <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="editUser(${user.id})">Edit</button>
+                        <button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="blockUser(${user.id})">Block</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function editBusiness(businessId) {
+            showNotification('Info', 'Edit business feature coming soon');
+        }
+
+        function suspendBusiness(businessId) {
+            if (confirm('Suspend this business?')) {
+                showNotification('Success', 'Business suspended successfully');
+            }
+        }
+
+        function editUser(userId) {
+            showNotification('Info', 'Edit user feature coming soon');
+        }
+
+        function blockUser(userId) {
+            if (confirm('Block this user?')) {
+                showNotification('Success', 'User blocked successfully');
+            }
+        }
+
+        // ==================== PROFILE MANAGEMENT ====================
+        function showProfileTab(tab) {
+            document.querySelectorAll('.profile-tab').forEach(el => el.style.display = 'none');
+            document.getElementById(`profile${tab.charAt(0).toUpperCase() + tab.slice(1)}`).style.display = 'block';
+            
+            document.querySelectorAll('.tabs .tab').forEach(el => el.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function updateProfile(event) {
+            event.preventDefault();
+            const firstName = document.getElementById('editFirstName').value;
+            const lastName = document.getElementById('editLastName').value;
+            const email = document.getElementById('editEmail').value;
+            const phone = document.getElementById('editPhone').value;
+            const address = document.getElementById('editAddress').value;
+
+            // Update display
+            document.getElementById('profileName').textContent = firstName + ' ' + lastName;
+            document.getElementById('profileEmail').textContent = email;
+            document.getElementById('profilePhone').textContent = phone;
+            
+            document.getElementById('displayFirstName').textContent = firstName;
+            document.getElementById('displayLastName').textContent = lastName;
+            document.getElementById('displayEmail').textContent = email;
+            document.getElementById('displayPhone').textContent = phone;
+
+            closeModal('editProfileModal');
+            showNotification('Success', 'Profile updated successfully');
+        }
+
+        // ==================== CHARTS ====================
         function initializeCharts() {
             // Revenue Chart
             const ctx = document.getElementById('revenueChart')?.getContext('2d');
@@ -1149,7 +2556,11 @@
                             borderColor: '#667eea',
                             backgroundColor: 'rgba(102, 126, 234, 0.1)',
                             tension: 0.4,
-                            fill: true
+                            fill: true,
+                            pointBackgroundColor: '#667eea',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointRadius: 5
                         }]
                     },
                     options: {
@@ -1157,6 +2568,14 @@
                         plugins: {
                             legend: {
                                 display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(0,0,0,0.05)'
+                                }
                             }
                         }
                     }
@@ -1174,109 +2593,36 @@
                             {
                                 label: 'Bookings',
                                 data: [450, 520, 610, 580, 690, 780],
-                                backgroundColor: '#667eea'
+                                backgroundColor: '#667eea',
+                                borderRadius: 8
                             },
                             {
                                 label: 'Revenue (x$100)',
                                 data: [380, 420, 490, 470, 550, 620],
-                                backgroundColor: '#9f7aea'
+                                backgroundColor: '#9f7aea',
+                                borderRadius: 8
                             }
                         ]
                     },
                     options: {
-                        responsive: true
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(0,0,0,0.05)'
+                                }
+                            }
+                        }
                     }
                 });
             }
         }
-
-        // Update dashboard data
-        function updateDashboardData() {
-            document.getElementById('todayBookings').textContent = Math.floor(Math.random() * 20 + 5);
-            document.getElementById('todayRevenue').textContent = '$' + (Math.random() * 1000 + 500).toFixed(0);
-            document.getElementById('totalCustomers').textContent = Math.floor(Math.random() * 500 + 200);
-            document.getElementById('growth').textContent = '+' + (Math.random() * 30 + 10).toFixed(0) + '%';
-            
-            // Update appointments list
-            const appointmentsList = document.getElementById('appointmentsList');
-            appointmentsList.innerHTML = `
-                <div class="appointment-item">
-                    <div class="appointment-time">9:00 AM</div>
-                    <div>
-                        <strong>Haircut & Style</strong>
-                        <p style="color: #6b7280; font-size: 0.9rem;">Sarah Johnson with Emma</p>
-                    </div>
-                </div>
-                <div class="appointment-item">
-                    <div class="appointment-time">10:30 AM</div>
-                    <div>
-                        <strong>Manicure</strong>
-                        <p style="color: #6b7280; font-size: 0.9rem;">Michael Chen with Lisa</p>
-                    </div>
-                </div>
-                <div class="appointment-item">
-                    <div class="appointment-time">11:45 AM</div>
-                    <div>
-                        <strong>Deep Tissue Massage</strong>
-                        <p style="color: #6b7280; font-size: 0.9rem;">Emily Brown with David</p>
-                    </div>
-                </div>
-                <div class="appointment-item">
-                    <div class="appointment-time">2:00 PM</div>
-                    <div>
-                        <strong>Facial Treatment</strong>
-                        <p style="color: #6b7280; font-size: 0.9rem;">Jessica Lee with Maria</p>
-                    </div>
-                </div>
-                <div class="appointment-item">
-                    <div class="appointment-time">3:30 PM</div>
-                    <div>
-                        <strong>Hair Coloring</strong>
-                        <p style="color: #6b7280; font-size: 0.9rem;">David Wilson with James</p>
-                    </div>
-                </div>
-            `;
-        }
-
-        // Auth modals
-        function showLoginModal() {
-            document.getElementById('loginModal').classList.add('active');
-        }
-
-        function showSignupModal() {
-            alert('Sign up functionality - Would open registration form');
-        }
-
-        function showAddServiceModal() {
-            alert('Add Service - Would open service creation form');
-        }
-
-        function handleLogin(event) {
-            event.preventDefault();
-            alert('Login successful!');
-            closeModal('loginModal');
-        }
-
-        function handleSocialLogin(provider) {
-            alert(`Login with ${provider} - Would redirect to OAuth`);
-            closeModal('loginModal');
-        }
-
-        // Search functionality
-        document.querySelector('.search-box button')?.addEventListener('click', function() {
-            const searchTerm = document.querySelector('.search-box input').value;
-            if (searchTerm) {
-                alert(`Searching for: ${searchTerm}`);
-            }
-        });
-
-        // Category click
-        document.querySelectorAll('.category-card').forEach(card => {
-            card.addEventListener('click', function() {
-                const category = this.querySelector('span').textContent;
-                alert(`Showing all ${category} services`);
-            });
-        });
     </script>
 </body>
 </html>
